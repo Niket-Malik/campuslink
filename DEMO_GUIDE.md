@@ -94,6 +94,6 @@ The tool saves iperf output and live API samples. A throttle run returns `PASS` 
 
 ## Internet-outage backup
 
-For a separate controlled namespace deployment, use the upstream at 192.0.2.2 through cp-wan. Follow the namespace setup in INSTALLATION.md first. Start endpoint and client namespaces before installation as documented. Real packets still cross the forwarding chain and both shaping interfaces; DHCP, TLS login, accounting, throttle/block and admin termination can all be demonstrated without public Internet. Clearly tell the evaluator this is an **offline upstream proof**, and preserve the separate public-Internet browser acceptance as pending if the hotspot is unavailable. Do not manufacture a working public Internet status.
+For a separate controlled namespace deployment, use the upstream at 192.0.2.2 through cp-wan. Follow the namespace setup in INSTALLATION.md first. Start endpoint and client namespaces before installation as documented. Real packets still cross the forwarding chain and both shaping interfaces; DHCP, TLS login, accounting, throttle/block and admin termination can all be demonstrated without public Internet. Identify this demonstration as an **offline upstream proof**. The project owner has confirmed the public-Internet and browser workflows in the live multi-VM lab separately. If the hotspot is unavailable during a particular demonstration, report that run as offline.
 
 Example expectations in this guide are instructional, not results measured on the author's laptop. Fill TESTING evidence with your own outputs.

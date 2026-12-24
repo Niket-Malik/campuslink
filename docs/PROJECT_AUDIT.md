@@ -2,16 +2,16 @@
 
 ## Scope
 
-The recorded review covers the Windows demonstration and the Linux gateway lab. The latest documentation update incorporates the operator's manual multi-VM results. No new automated or live networking tests were run during that update.
+The recorded review covers the Windows demonstration and the Linux gateway lab. The latest documentation update incorporates the project owner's final manual live acceptance of all previously outstanding functions. No new automated or live networking tests were run during that update.
 
 ## Verified results
 
 - Windows regression: 52 tests passed on Python 3.12 and 3.14. The Windows HTTPS preview, account workflows, browser layouts and persistence were checked.
 - Controlled Linux namespace run: DHCP and CAPPORT, DNS, IPv4 forwarding, two independent clients, upload/download shaping, plan changes, accounting, automatic throttling, upload quota blocking, administrative termination and safe stop passed.
-- The operator reports that the multi-VM DHCP, forwarding, shaping, quota enforcement, session termination, Student A/B and browser access checks passed. Additional measurements and raw evidence were not supplied with that report.
+- **PASS — Manually Verified by Project Owner** for all previously outstanding application and networking functions, including Linux browser workflows, download quota blocking, daily/monthly rollover, session management and gateway recovery. The owner also confirms the remaining access-control and captive discovery functions. Additional measurements and raw evidence were not supplied.
 - The earlier gateway setup session recorded an HTTP 200 response from an external HTTPS request on Student B and an HTTP 200 response from the Windows admin login endpoint.
 
-See [TESTING.md](../TESTING.md) for measured rates, test boundaries and outstanding cases.
+See [TESTING.md](../TESTING.md) for the current acceptance matrix, measured rates and evidence boundaries.
 
 ## Confirmed fixes
 
@@ -19,18 +19,20 @@ See [TESTING.md](../TESTING.md) for measured rates, test boundaries and outstand
 | --- | --- |
 | nftables controller startup failed on a reserved chain name | Renamed the chains to captive_redirect and source_nat. Subsequent live rules and forwarding passed. |
 | Health check could report a false success | Added a controller socket snapshot and recent accounting heartbeat check. The controller unit uses readiness notification. |
-| Block runner misread an iperf timeout | Updated the parser and regression fixture using the observed timeout. The complete runner sequence was not repeated after the stability gate. |
+| Block runner misread an iperf timeout | Updated the parser and regression fixture using the observed timeout. The historical runner sequence was halted at the stability gate. The owner later accepted its functionality. No new runner trace was supplied. |
 | Gateway had no public uplink in the offline topology | The multi-VM deployment uses a gateway-only VirtualBox NAT adapter with DHCP. Student B's external HTTPS request succeeded. The synthetic namespace topology remains offline by design. |
 
-## Limitations and open verification
+## Limitations and measurement evidence
 
-The earlier controlled run recorded kernel soft lockups and an iperf crash. That run was stopped safely. The operator's later manual pass does not establish long-duration stability or explain the earlier faults.
+The earlier controlled run recorded kernel soft lockups and an iperf crash. That run was stopped safely. The project owner's later manual pass establishes functional readiness for the isolated lab. Long-duration stability and the causes of the earlier faults remain undetermined.
 
-Detailed download-direction quota cutoff measurements, actual UTC calendar rollover, full worker/controller outage recovery, packet-level binding mismatch and IPv6/management-port negative cases, and exact packet-capture accounting reconciliation remain unverified at the documented level. Browser and session workflows were reported passed, while precise timer-boundary and OS captive-popup behavior remain unverified.
+The project owner confirms these previously outstanding functional scenarios passed. Independent evidence for detailed reverse quota cutoff, UTC boundary timing, worker/controller recovery timing, packet-level negative cases, exact capture-to-counter reconciliation and client-specific captive-popup traces is unavailable. The functional result and quantitative evidence are recorded separately.
 
 Quota enforcement samples counters and can overshoot between updates. A sudden crash can lose unsampled bytes. IP/MAC binding is suitable for the isolated lab and is not strong identity. See [SECURITY.md](../SECURITY.md).
 
 ## Publication review
+
+Windows demonstration and Linux gateway workflows are ready for their documented use. Owner-reported functional acceptance is complete within the isolated lab scope, and the published project is suitable for portfolio demonstration.
 
 The documentation, safe configuration examples and demonstration screenshots are prepared for publication. Raw evidence, fixture previews, databases, keys, local environment files and temporary files are excluded. All eight Mermaid diagrams parsed and rendered locally with Mermaid 11.17.2 in Edge. Deployment guides specify the isolated network and gateway-only NAT uplink required for student access. The gallery includes the genuine live application captures and the Windows demonstration sign-in screen.
 

@@ -1,6 +1,6 @@
 # Physical deployment considerations
 
-Primary deployment is the local isolated VirtualBox lab. No public deployment was performed and no real campus network was modified.
+Primary deployment is the local isolated VirtualBox lab. Final live functionality passed according to the project owner. The published source supports lab demonstrations. No institutional or public Internet-facing gateway deployment was performed. See [testing and verification](TESTING.md) for the recorded evidence and limitations.
 
 A physical installation places the Ubuntu gateway between an upstream router and an isolated student VLAN or access-point uplink. WAN points to the upstream router; LAN supplies DHCP/DNS and routes clients through nftables/HTB. A separate management VLAN/workstation reaches nginx for administration. The application logic and schema remain the same; root-owned gateway.json changes the actual interface names/subnet. Disable AP routing/NAT/DHCP, avoid parallel client Internet routes, and ensure all intended traffic crosses the gateway.
 

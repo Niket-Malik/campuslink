@@ -130,9 +130,11 @@ The Windows preview provides local administrator workflows using a separate SQLi
 
 ## Verification
 
-The recorded Windows suite passed **52 tests** on Python 3.12 and 3.14. Earlier controlled Linux namespace tests measured real DHCP, forwarding, two-client shaping, throttle, upload quota blocking and administrative termination. The operator subsequently reported that manual multi-VM DHCP, forwarding, shaping, quota, session termination, Student A/B and browser access checks passed. These manual results have no additional measurements attached. A separate Student B HTTPS request and Windows admin login endpoint returned HTTP 200 in the prior setup session.
+The recorded Windows suite passed **52 tests** on Python 3.12 and 3.14. Earlier controlled Linux namespace tests measured real DHCP, forwarding, two-client shaping, throttle, upload quota blocking and administrative termination. **Final live functional acceptance: PASS — Manually Verified by Project Owner.** The project owner confirms all previously outstanding application and networking scenarios passed, including Linux browser workflows, download quota enforcement, daily/monthly rollover, gateway recovery and session management. No new quantitative measurements accompany the owner report. A separate Student B HTTPS request and Windows admin login endpoint returned HTTP 200 in the prior setup session.
 
-See [TESTING.md](TESTING.md) for the evidence scope, historical instability and unverified scenarios, and [the audit summary](docs/PROJECT_AUDIT.md) for findings.
+See [TESTING.md](TESTING.md) for the acceptance matrix, recorded measurements and evidence boundaries, and [the audit summary](docs/PROJECT_AUDIT.md) for findings.
+
+Windows demonstration and Linux gateway modes are ready for their documented lab workflows. The project is functionally complete within its intended scope and suitable for portfolio demonstration.
 
 ## Guides
 
@@ -146,7 +148,7 @@ See [TESTING.md](TESTING.md) for the evidence scope, historical instability and 
 
 ## Limitations
 
-This is a single-gateway IPv4 lab. Quotas are sampled and can overshoot between updates; abrupt failure can lose unsampled bytes. MAC/IP bindings can be cloned on a shared LAN. Peer isolation requires switching controls. Long-duration stability, actual calendar rollover, full failure recovery and several negative packet cases remain unverified. Earlier low-memory namespace testing observed kernel soft lockups. See the test matrix for scope and distinctions.
+This is a single-gateway IPv4 lab. Quotas are sampled and can overshoot between updates; abrupt failure can lose unsampled bytes. MAC/IP bindings can be cloned on a shared LAN. Peer isolation requires switching controls. Earlier low-memory namespace testing observed kernel soft lockups. The successful final manual acceptance establishes functional readiness in the isolated lab. Long-duration stability, exact counter reconciliation, recovery timings and additional packet-level measurement evidence remain outside the documented measurement scope. See the test matrix for details.
 
 
 ## Project structure

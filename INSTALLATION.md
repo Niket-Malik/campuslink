@@ -2,6 +2,8 @@
 
 The original demonstration uses a dedicated Ubuntu gateway, two student VMs and a Windows administrator browser. Only the gateway has a NAT uplink. Students use the internal network **campus-lab** exclusively. A separate host-only link connects Windows to the admin portal.
 
+The project owner reports that final manual live acceptance of all implemented application and gateway functions passed. See [testing and verification](TESTING.md) for the recorded scope and evidence boundaries.
+
 ## Before you begin
 
 | Software | Where | Download / purpose |
@@ -14,7 +16,7 @@ The original demonstration uses a dedicated Ubuntu gateway, two student VMs and 
 | Python 3.12 | Ubuntu gateway | Supplied by Ubuntu 24.04; setup installs its virtual environment support |
 | Python 3.12–3.14 | Windows host | Required only for the [Windows preview](docs/WINDOWS_SETUP.md) |
 
-For three graphical VMs, budget roughly 16 GB host RAM, hardware virtualization, and at least 80 GB free storage as a planning recommendation. Actual requirements depend on guest desktops and disk usage. The earlier 1 GiB gateway / two-vCPU namespace run completed core packet tests but encountered stability problems. The current running gateway has 1 GiB and two vCPUs; Student B has approximately 5 GiB and two vCPUs. These observations establish no stable minimum for all three VMs running together.
+For three graphical VMs, budget roughly 16 GB host RAM, hardware virtualization, and at least 80 GB free storage as a planning recommendation. Actual requirements depend on guest desktops and disk usage. The earlier 1 GiB gateway / two-vCPU namespace run completed core packet tests but encountered stability problems. The earlier inspected gateway had 1 GiB and two vCPUs; Student B had approximately 5 GiB and two vCPUs. These observations establish no stable minimum for all three VMs running together.
 
 ### Obtain the source
 
