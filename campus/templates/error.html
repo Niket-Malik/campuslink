@@ -1,0 +1,7 @@
+<!--
+Purpose: renders the portal?s friendly error pages.
+This template displays a clear message when a page, action, or network condition is denied or unavailable.
+It is responsible for user-friendly error handling for common HTTP failures and gateway outages.
+-->
+
+{% extends 'base.html' %}{% block content %}<section class="error-panel panel"><span class="pill">{{ icon('shield') }} {{ error.code }}</span><h1>{{ {400:'Let’s try that again',403:'This area is restricted',404:'We couldn’t find that page',409:'That change conflicts',429:'Take a short break',500:'Something went wrong',503:'Gateway temporarily unavailable'}.get(error.code,'Unable to continue') }}</h1><p class="muted">{{ error.description }}</p><a class="button primary" href="/">Return to portal →</a></section>{% endblock %}

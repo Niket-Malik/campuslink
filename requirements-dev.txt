@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==9.2.0
+colorama==0.4.6; sys_platform == "win32"
+iniconfig==2.3.0
+packaging==26.4
+pluggy==1.6.0
+Pygments==2.21.1

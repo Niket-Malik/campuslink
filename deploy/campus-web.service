@@ -1,0 +1,19 @@
+[Unit]
+Description=CampusLink unprivileged web application
+After=campus-controller.service
+Wants=campus-controller.service
+[Service]
+User=campus
+Group=campus
+WorkingDirectory=/opt/campus
+EnvironmentFile=/etc/campus/portal.env
+ExecStart=/opt/campus/.venv/bin/python -m campus.manage serve
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/campus
+UMask=0077
+[Install]
+WantedBy=multi-user.target

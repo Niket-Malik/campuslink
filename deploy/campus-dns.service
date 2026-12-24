@@ -1,0 +1,9 @@
+[Unit]
+Description=Isolated Campus DHCP and DNS
+After=network-online.target campus-network.service
+Requires=campus-network.service
+[Service]
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/campus/dnsmasq.conf --pid-file=/run/campus-dns.pid
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

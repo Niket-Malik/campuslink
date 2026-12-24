@@ -1,0 +1,22 @@
+[Unit]
+Description=Campus restricted networking controller
+After=network-online.target campus-network.service campus-dns.service
+Requires=campus-network.service
+Wants=network-online.target
+[Service]
+Type=notify
+NotifyAccess=main
+WorkingDirectory=/opt/campus
+ExecStart=/opt/campus/.venv/bin/python -m gateway.controller
+Restart=on-failure
+RestartSec=2
+RuntimeDirectory=campus
+RuntimeDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/run/campus
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_CHOWN CAP_DAC_OVERRIDE
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX AF_NETLINK AF_INET
+[Install]
+WantedBy=multi-user.target
